@@ -5137,6 +5137,7 @@ GameObject:
   - component: {fileID: 2023381889}
   - component: {fileID: 2023381890}
   - component: {fileID: 2023381891}
+  - component: {fileID: 2023381892}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -5269,6 +5270,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43d749b0d9baff9468f97138d1e40ee5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::A_PlayerDrop
+--- !u!114 &2023381892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023381882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a516c7099c15af4e92a3d7d346fcf49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::A_PlayerAnimator
+  animator: {fileID: 883844606}
 --- !u!1 &2023506350
 GameObject:
   m_ObjectHideFlags: 0
