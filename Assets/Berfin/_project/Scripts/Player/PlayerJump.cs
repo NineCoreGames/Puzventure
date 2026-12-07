@@ -11,11 +11,13 @@ namespace Berfin
 
         private Rigidbody rb;
         private InputAction jumpAction; //iki satır zıplama tuşu referansıdır.
+        private PlayerAnimator anim;
 
         void Start()
         {
             rb = GetComponent<Rigidbody>();//karakterin üzerindeki rigidbody fizik bileşenini hafızaya alır.
             jumpAction = InputSystem.actions.FindAction("Jump");
+            anim = GetComponent<PlayerAnimator>();
         }
 
         void Update()
@@ -26,6 +28,9 @@ namespace Berfin
 
             // yukarı doğru tek vuruşluk fizik darbesi
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+
+            // zıplama animasyonu tetikleyicisi
+            if (anim != null) anim.Jumped();
         }
 
         // karakterin yerde olup olmadığını anlamak için kullanılan yöntem
