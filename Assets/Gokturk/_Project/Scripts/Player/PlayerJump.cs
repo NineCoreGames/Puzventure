@@ -11,6 +11,7 @@ namespace Puzventure.Gokturk
     [SerializeField] private float jumpCooldown = 0.2f;
     // which layers count as ground: set it to Ground!
     [SerializeField] private LayerMask groundLayers;
+    private PlayerAnimator anim;
 
     [Header("Coyote Time")]
     // how long after walking off a ledge you can still jump
@@ -25,7 +26,13 @@ namespace Puzventure.Gokturk
     {
         rb = GetComponent<Rigidbody>();
         jumpAction = InputSystem.actions.FindAction("Jump");
+        anim = GetComponent<PlayerAnimator>();
     }
+
+    void Update()
+        {
+
+        }
 
     void FixedUpdate()
     {
@@ -45,6 +52,7 @@ namespace Puzventure.Gokturk
             transform.SetParent(null);
 
         // clear any up/down speed first, so every jump is the same height
+        if (anim != null) anim.Jumped();
         Vector3 v = rb.linearVelocity;
         rb.linearVelocity = new Vector3(v.x, 0f, v.z);
 
