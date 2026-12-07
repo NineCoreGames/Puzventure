@@ -4,35 +4,36 @@ using UnityEngine.InputSystem;
 public class A_PlayerJump : MonoBehaviour
 {
     [SerializeField] private float jumpForce = 4f;
-
-    // Hangi layer'lar "zemin" sayýlsýn? Inspector'dan "Ground" seçilecek
+    // Hangi layer'lar "zemin" sayilsin? Inspector'dan "Ground" secilecek
     [SerializeField] private LayerMask groundLayers;
 
     private Rigidbody rb;
     private InputAction jumpAction;
+    private A_PlayerAnimator anim;    // YENI (W09): ziplamayi gosteren script
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         jumpAction = InputSystem.actions.FindAction("Jump");
+        anim = GetComponent<A_PlayerAnimator>();   // YENI: ayni objede ara, yoksa null
     }
 
     void Update()
     {
-        // Space / gamepad A ? sadece basýldýðý karede
+        // Space / gamepad A - sadece basildigi karede
         if (!jumpAction.WasPressedThisFrame()) return;
-
-        // Havadaysa zýplama
+        // Havadaysa ziplama
         if (!IsGrounded()) return;
 
-        // Tek bir yukarý itiþ (Impulse = anlýk kuvvet)
+        // Tek bir yukari itis (Impulse = anlik kuvvet)
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        // YENI: govde de gostersin
+        if (anim != null) anim.Jumped();
     }
 
-    // Ayaðýmýzýn altýnda Ground var mý?
+    // Ayagimizin altinda Ground var mi?
     bool IsGrounded()
     {
-        // Kapsülün merkezinden aþaðý 1.1m ýþýn ? Ground'a deðiyor mu?
         return Physics.Raycast(transform.position, Vector3.down, 1.1f, groundLayers);
     }
 }
