@@ -8,11 +8,13 @@ public class E_PlayerJump : MonoBehaviour
 
     private Rigidbody rb;
     private InputAction jumpAction;
+    private E_PlayerAnimator anim;  // yeni: zıplamayı gösterir
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         jumpAction = InputSystem.actions.FindAction("Jump");
+        anim = GetComponent<E_PlayerAnimator>();  // yeni
     }
 
     void Update()
@@ -21,6 +23,7 @@ public class E_PlayerJump : MonoBehaviour
         if (!IsGrounded()) return;
 
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        if (anim != null) anim.Jumped();  // yeni: vücut da göstersin
     }
 
     bool IsGrounded()
