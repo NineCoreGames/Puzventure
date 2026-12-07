@@ -8,10 +8,12 @@ public class N_PlayerJump : MonoBehaviour
     private Rigidbody rb;
     private InputAction jumpAction;
     private bool isGrounded;
+    private N_PlayerAnimator anim;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        anim = GetComponent<N_PlayerAnimator>();
 
         jumpAction = new InputAction(
             "Jump",
@@ -35,6 +37,8 @@ public class N_PlayerJump : MonoBehaviour
                 Vector3.up * jumpForce,
                 ForceMode.Impulse
             );
+
+            if (anim != null) anim.Jumped();
         }
     }
 
