@@ -15,6 +15,8 @@ namespace Puzventure.Omer
     private Rigidbody rb;
 
     private InputAction jumpAction;
+    
+    private PlayerAnimator anim; // new: shows the jump
 
     void Start()
 
@@ -23,6 +25,8 @@ namespace Puzventure.Omer
         rb = GetComponent<Rigidbody>();
 
         jumpAction = InputSystem.actions.FindAction("Jump");
+        
+        anim = GetComponent<PlayerAnimator>();
 
     }
     void Update()
@@ -38,6 +42,9 @@ namespace Puzventure.Omer
 // one short kick upwards
 
         rb.AddForce(Vector3.up * jumpForce, ForceMode.VelocityChange);
+        
+        // new: and the body shows it
+        if (anim != null) anim.Jumped();
 
     }
 

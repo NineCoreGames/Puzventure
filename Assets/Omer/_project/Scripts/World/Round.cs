@@ -9,6 +9,8 @@ public class Round : MonoBehaviour
 // the end screen
 [SerializeField] private GameOver gameOver;
 
+[SerializeField] private Animator timeAnimator;
+
 private float timeLeft; // seconds until the end
 private bool over;
 void Start()
@@ -21,6 +23,11 @@ void Update()
 // count down, but never below zero
 timeLeft -= Time.deltaTime;
 if (timeLeft < 0f) timeLeft = 0f;
+// YENİ: Son 10 saniyede (ve süre bitmemişken) nabız animasyonunu aç
+if (timeAnimator != null)
+{
+    timeAnimator.SetBool("IsLowTime", timeLeft <= 10f && timeLeft > 0f);
+}
 ShowHud();
 if (timeLeft <= 0f) EndRound("Time's up!");
 }
