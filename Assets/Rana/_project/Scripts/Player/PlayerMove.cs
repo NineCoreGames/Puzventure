@@ -11,6 +11,7 @@ namespace Puzventure.Rana
         [SerializeField] private float turnSpeed = 720f;
 
         private Rigidbody rb;
+        private Animator animator;
         private InputAction moveAction;
         private Vector3 direction; // where the input points
         private float grip = 1f;   // 1 = normal ground
@@ -19,6 +20,7 @@ namespace Puzventure.Rana
         void Start()
         {
             rb = GetComponent<Rigidbody>();
+            animator = GetComponentInChildren<Animator>();
             moveAction = InputSystem.actions.FindAction("Move");
             mainCamera = Camera.main;
         }
@@ -60,6 +62,13 @@ namespace Puzventure.Rana
             float step = acceleration * grip * Time.fixedDeltaTime;
             flat = Vector3.MoveTowards(flat, wanted, step);
             rb.linearVelocity = new Vector3(flat.x, v.y, flat.z);
+
+            // Yatay hareket hýzýný Animator'daki MoveSpeed parametresine gönder
+            if (animator != null)
+            {
+                float currentSpeed = new Vector3(flat.x, 0f, flat.z).magnitude;
+                animator.SetFloat("MoveSpeed", currentSpeed);
+            }
 
             // Turn towards the way we are going
             if (direction == Vector3.zero) return;
