@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::A_Hazard
   respawnPoint: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 3dc2877c7178edc46bfc55eb413180b3, type: 3}
 --- !u!114 &7202077499782647870
 MonoBehaviour:
   m_ObjectHideFlags: 0

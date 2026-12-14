@@ -6,8 +6,9 @@ public class A_Hazard : MonoBehaviour
     // Atanirsa: oyuncu odanin girisine geri gonderilir.
     // Bos birakilirsa: sadece tas dusurur.
     [SerializeField] private Transform respawnPoint;
+    [SerializeField] private AudioClip hitSound;   // YENI (W10): carpma sesi
 
-    // YENI (W05): bu tehlikenin Impulse Source'u. null = sarsinti yok
+    // bu tehlikenin Impulse Source'u (W05). null = sarsinti yok
     private CinemachineImpulseSource shake;
 
     void Start()
@@ -21,6 +22,10 @@ public class A_Hazard : MonoBehaviour
         // Who? - giren oyuncu mu?
         A_PlayerCarry carry = other.GetComponent<A_PlayerCarry>();
         if (carry == null) return;
+
+        // YENI (W10): oyuncunun kendi hoparloru carpmayi calsin
+        AudioSource voice = other.GetComponent<AudioSource>();
+        if (voice != null && hitSound != null) voice.PlayOneShot(hitSound);
 
         // Act 1 - elinde tas varsa: en ustteki tas duser + kamera sarsilir
         if (carry.IsCarrying())
