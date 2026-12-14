@@ -10,6 +10,9 @@ public class KeyPickup : MonoBehaviour
 {
     [Tooltip("Must match the Key Id on the LockedDoor and the KeyIndicatorUI.")]
     public string keyId = "DoorKey";
+    [SerializeField] private AudioClip pickupSound;
+    private AudioSource voice;
+
 
     [Header("Idle animation")]
     public float spinSpeed = 90f;
@@ -24,6 +27,7 @@ public class KeyPickup : MonoBehaviour
     void Start()
     {
         startPos = transform.position;
+        voice = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -42,6 +46,8 @@ public class KeyPickup : MonoBehaviour
 
         taken = true;
         ring.Add(keyId);
+        if (pickupSound != null)
+            AudioSource.PlayClipAtPoint(pickupSound, transform.position);
         onPickedUp.Invoke();
         StartCoroutine(Vanish());
     }
