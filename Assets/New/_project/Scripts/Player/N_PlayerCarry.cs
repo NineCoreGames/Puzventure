@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,7 +8,15 @@ public class N_PlayerCarry : MonoBehaviour
     [SerializeField] private float stackSpacing = 1.1f;
     [SerializeField] private int maxCargo = 2;
 
+    [SerializeField] private AudioClip pickupSound;
+    private AudioSource voice;
+
     private List<N_Cargo> carried = new List<N_Cargo>();
+
+    void Start()
+    {
+        voice = GetComponent<AudioSource>();
+    }
 
     public bool IsCarrying()
     {
@@ -49,6 +58,11 @@ public class N_PlayerCarry : MonoBehaviour
         );
 
         carried.Add(cargo);
+
+        if (voice != null && pickupSound != null)
+        {
+            voice.PlayOneShot(pickupSound);
+        }
 
         Debug.Log("Kargo sayisi: " + carried.Count);
     }
