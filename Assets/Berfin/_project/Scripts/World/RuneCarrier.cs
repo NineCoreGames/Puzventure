@@ -7,8 +7,12 @@ namespace Berfin
         [Header("Carry Socket")]
         [SerializeField] private Transform carryPoint;
 
+        [Header("Sound")]
+        [SerializeField] private AudioClip pickupSound;
+
         private RuneItem carriedRune;//taşınan rün nesnesinin hafızaki yeri
         private Rigidbody rb;
+        private AudioSource voice;
         private float baseMass;//ründen önceki ağırlık
 
         public bool HasRune => carriedRune != null;
@@ -16,6 +20,7 @@ namespace Berfin
         private void Start() //başlangıç kütlesini kaydeder.
         {
             rb = GetComponent<Rigidbody>();
+            voice = GetComponent<AudioSource>();
             if (rb != null)
             {
                 baseMass = rb.mass;
@@ -32,6 +37,11 @@ namespace Berfin
 
                 carriedRune = rune;
                 carriedRune.PickUp(carryPoint != null ? carryPoint : transform);
+
+                if (voice != null && pickupSound != null)
+                {
+                    voice.PlayOneShot(pickupSound);
+                }
 
                 // Karakteri ağırlaştır: Hafifte 1+0=1, Ağırda 1+1=2 kg kütle
                 if (rb != null)
@@ -66,4 +76,3 @@ namespace Berfin
         }
     }
 }
-//HasRune Property'si:Karakterin şu an rün taşıyıp taşımadığını dışarıdan sorgulamasını yapan sadece okunabilen...

@@ -17,12 +17,19 @@ namespace Berfin
         [SerializeField] private Color collectedColor = Color.yellow; // Teslim edilince olacak renk
         [SerializeField] private Color uncollectedColor = new Color(0.3f, 0.3f, 0.3f, 1f); // Başlangıçtaki sönük renk
 
+        [Header("Celebration Feedback")]
+        [SerializeField] private AudioClip deliverSound;
+        [SerializeField] private ParticleSystem burstPrefab;
+        [SerializeField] private Popup popupPrefab;
+
+        private AudioSource speaker;
         private int deliveredRuneCount = 0;
         private int coinScore = 0; // Sadece coin puanlarını tutar
         private bool isLevelCompleted = false;
 
         private void Start()
         {
+            speaker = GetComponent<AudioSource>();
             UpdateScoreUI();
             ResetRuneIcons();
         }
@@ -47,10 +54,30 @@ namespace Berfin
                     if (deliveredRune != null)
                     {
                         deliveredRuneCount++;
-                        round?.AddPoints(1); // veya rünün puan değeri neyse onu ver
+                        int pointsEarned = 1;
+                        round?.AddPoints(pointsEarned); // veya rünün puan değeri neyse onu ver
 
                         // İlgili rün ikonunu sarıya boya
                         UpdateRuneIconUI();
+
+                        // Teslim noktasında ses, parçacık ve yükselen puan yazısı
+                        Vector3 spot = deliveredRune.transform.position;
+
+                        if (speaker != null && deliverSound != null)
+                        {
+                            speaker.PlayOneShot(deliverSound);
+                        }
+
+                        if (burstPrefab != null)
+                        {
+                            Instantiate(burstPrefab, spot, Quaternion.identity);
+                        }
+
+                        if (popupPrefab != null)
+                        {
+                            Popup popup = Instantiate(popupPrefab, spot, Quaternion.identity);
+                            popup.Show("+" + pointsEarned);
+                        }
 
                         Debug.Log($"[Rune Vault] Rün Teslim Edildi ({deliveredRuneCount}/{requiredRunes})");
 
