@@ -120,3 +120,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sevval.StoneProjectile
   damage: 25
+  impactSound: {fileID: 8300000, guid: 3256402a19374fc42bb57355c22a1850, type: 3}

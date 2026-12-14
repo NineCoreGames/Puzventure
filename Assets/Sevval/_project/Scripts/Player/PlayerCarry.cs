@@ -10,16 +10,22 @@ namespace Sevval
 
         [SerializeField] private Transform carryPoint;
         [SerializeField] private float stackSpacing = 0.35f;
+        [SerializeField] private AudioClip pickupSound;
+
+        // Yeni: Taş fırlatma sesi
+        [SerializeField] private AudioClip throwSound;
 
         private List<Cargo> carriedCargos = new List<Cargo>();
 
         private Rigidbody rb;
         private float baseMass;
+        private AudioSource voice;
 
         void Start()
         {
             rb = GetComponent<Rigidbody>();
             inventory = GetComponent<PlayerInventory>();
+            voice = GetComponent<AudioSource>();
 
             if (rb != null)
             {
@@ -40,16 +46,18 @@ namespace Sevval
             if (!cargo.CanBePickedUp()) return;
             if (carriedCargos.Contains(cargo)) return;
 
-            // Taşı listeye ekle
+            if (voice != null && pickupSound != null)
+            {
+                voice.PlayOneShot(pickupSound);
+            }
+
             carriedCargos.Add(cargo);
 
-            // Envanterdeki taş sayısını artır
             if (inventory != null && cargo.CountsAsStone())
             {
                 inventory.AddStone(1);
             }
 
-            // Taşı karakterin üzerine yerleştir
             cargo.PickUp(carryPoint);
 
             UpdateStack();
@@ -91,7 +99,12 @@ namespace Sevval
 
             cargo.Drop();
 
-            // Envanterdeki taş sayısını azalt
+            // Yeni: Fırlatma sesi
+            if (voice != null && throwSound != null)
+            {
+                voice.PlayOneShot(throwSound);
+            }
+
             if (inventory != null && cargo.CountsAsStone())
             {
                 inventory.UseStone();
@@ -101,7 +114,6 @@ namespace Sevval
             UpdateWeight();
         }
 
-        // Hedef bölge taşı teslim aldığında çağrılır
         public Cargo HandOver()
         {
             if (!IsCarrying()) return null;
@@ -111,7 +123,6 @@ namespace Sevval
 
             carriedCargos.RemoveAt(lastIndex);
 
-            // Teslim edilen taş envanterden de çıkar
             if (inventory != null && cargo.CountsAsStone())
             {
                 inventory.UseStone();
