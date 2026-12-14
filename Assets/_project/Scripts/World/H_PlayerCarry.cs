@@ -4,6 +4,8 @@ using System.Collections.Generic;
 public class H_PlayerCarry : MonoBehaviour
 {
     [SerializeField] private Transform carryPoint;
+    [SerializeField] private AudioClip pickupSound;
+    private AudioSource voice;
 
     private List<H_Cargo> carriedCargos = new List<H_Cargo>();
 
@@ -15,6 +17,8 @@ public class H_PlayerCarry : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         baseMass = rb.mass; // Karakterin baþlangýç aðýrlýðýný hafýzaya alýr (Genelde 1'dir)[cite: 234, 235]
+        voice = GetComponent<AudioSource>();
+
     }
 
     public bool IsCarrying()
@@ -59,6 +63,7 @@ public class H_PlayerCarry : MonoBehaviour
         cargo.transform.localPosition = new Vector3(0, yOffset, 0);
 
         UpdateMass(); // Yeni kargo alýndýðýnda aðýrlýðýmýzý artýrýr
+        if (voice != null && pickupSound != null) voice.PlayOneShot(pickupSound);
     }
 
     // Bizim sistemimize özel: Listedeki tüm kargolarýn aðýrlýðýný toplayýp karaktere yükler
@@ -72,3 +77,4 @@ public class H_PlayerCarry : MonoBehaviour
         rb.mass = baseMass + totalExtraWeight; // Zýplama gücümüz bu aðýrlýða göre düþer
     }
 }
+

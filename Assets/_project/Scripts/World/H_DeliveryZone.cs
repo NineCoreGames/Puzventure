@@ -2,8 +2,17 @@ using UnityEngine;
 
 public class H_DeliveryZone : MonoBehaviour
 {
-    // Artýk skoru Round objesi tutuyor, onu buraya baðlayacaðýz[cite: 282, 283]
     [SerializeField] private H_Round round;
+    [SerializeField] private AudioClip deliverSound;
+    [SerializeField] private ParticleSystem burstPrefab;
+    [SerializeField] private H_Popup popupPrefab;
+
+    private AudioSource speaker;
+
+    void Start()
+    {
+        speaker = GetComponent<AudioSource>();
+    }
 
     void OnTriggerEnter(Collider other)
     {
@@ -11,15 +20,30 @@ public class H_DeliveryZone : MonoBehaviour
         if (carry == null) return;
         if (!carry.IsCarrying()) return;
 
-        H_Cargo[] deliveredCargos = carry.HandOverAll();
+        H_Cargo[] cargos = carry.HandOverAll();
+        if (cargos.Length == 0) return;
 
-        foreach (H_Cargo cargo in deliveredCargos)
+        int totalPoints = 0;
+        Vector3 spot = cargos[0].transform.position;
+
+        foreach (H_Cargo cargo in cargos)
         {
-            // YENÝ: Kargonun puanýný Round scriptine gönderiyoruz[cite: 282, 283]
-            round.AddPoints(cargo.Points());
+            totalPoints += cargo.Points();
             Destroy(cargo.gameObject);
         }
 
-        // Debug.Log satýrýný sildik, artýk puanlarý konsolda deðil ekranda göreceðiz![cite: 282, 283]
+        if (round != null) round.AddPoints(totalPoints);
+
+        if (speaker != null && deliverSound != null)
+            speaker.PlayOneShot(deliverSound);
+
+        if (burstPrefab != null)
+            Instantiate(burstPrefab, spot, Quaternion.identity);
+
+        if (popupPrefab != null)
+        {
+            H_Popup popup = Instantiate(popupPrefab, spot, Quaternion.identity);
+            popup.Show("+" + totalPoints);
+        }
     }
 }
