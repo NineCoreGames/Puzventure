@@ -11,12 +11,16 @@ namespace Puzventure.Omer
 // which layers count as ground: set it to Ground!
 
     [SerializeField] private LayerMask groundLayers;
+    
+    [SerializeField] private AudioClip jumpSound;
 
     private Rigidbody rb;
 
     private InputAction jumpAction;
     
     private PlayerAnimator anim; // new: shows the jump
+    
+    private AudioSource voice;
 
     void Start()
 
@@ -27,6 +31,8 @@ namespace Puzventure.Omer
         jumpAction = InputSystem.actions.FindAction("Jump");
         
         anim = GetComponent<PlayerAnimator>();
+        
+        voice = GetComponent<AudioSource>();
 
     }
     void Update()
@@ -45,6 +51,8 @@ namespace Puzventure.Omer
         
         // new: and the body shows it
         if (anim != null) anim.Jumped();
+        
+        voice.PlayOneShot(jumpSound);
 
     }
 

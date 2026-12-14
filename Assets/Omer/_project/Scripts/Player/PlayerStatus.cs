@@ -6,8 +6,11 @@ public class PlayerStatus : MonoBehaviour
     private KeyItem carriedKey;
     private Rigidbody rb;
     private float originalMass;
+    private AudioSource voice; // plays the courier's sounds
+    private KeyItem copyKey;
     
     [SerializeField] private float keyAddedWeight = 5f; 
+    [SerializeField] private AudioClip pickupSound; 
 
     private void Start()
     {
@@ -17,6 +20,7 @@ public class PlayerStatus : MonoBehaviour
         {
             originalMass = rb.mass;
         }
+        voice = GetComponent<AudioSource>();
     }
 
     public void PickUpKey(KeyItem key)
@@ -26,6 +30,7 @@ public class PlayerStatus : MonoBehaviour
         {
             rb.mass = originalMass + keyAddedWeight;
         }
+        voice.PlayOneShot(pickupSound); // a short blip
     }
 
     public void LoseKey()
@@ -46,17 +51,20 @@ public class PlayerStatus : MonoBehaviour
         return carriedKey != null;
     }
 
-    public void UseKey()
+    public KeyItem UseKey()
     {
         if (carriedKey != null)
         {
-            Destroy(carriedKey.gameObject); 
+            Destroy(carriedKey.gameObject);
+            copyKey = carriedKey;
             carriedKey = null;       
             if (rb != null)
             {
                 rb.mass = originalMass; 
             }
         }
+
+        return copyKey;
     }
 
     public void RespawnPlayer()

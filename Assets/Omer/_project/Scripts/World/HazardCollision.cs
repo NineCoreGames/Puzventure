@@ -4,11 +4,15 @@ public class HazardCollision : MonoBehaviour
 {
     
     private CinemachineImpulseSource shake; // null = no shake
+    private AudioSource voice;
+    
+    [SerializeField] private AudioClip hazardSound; 
 
     void Start()
     {
         // the Impulse Source on this same hazard, if it has one
         shake = GetComponent<CinemachineImpulseSource>();
+        voice = GetComponent<AudioSource>();
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -21,6 +25,7 @@ public class HazardCollision : MonoBehaviour
             {
                 // ...and give the camera a short bump
                 if (shake != null) shake.GenerateImpulse();
+                voice.PlayOneShot(hazardSound); // a short blip
                 player.LoseKey();
             }
         }
