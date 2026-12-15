@@ -5,9 +5,12 @@ namespace Puzventure.Rana
     public class ExplorerCarry : MonoBehaviour
     {
         [SerializeField] private Transform carryPoint;
+        [SerializeField] private AudioClip pickupSound;
+
         private RuneStone carried;
         private Rigidbody rb;
         private float baseMass; // Karakterin yüksüz temel kütlesi
+        private AudioSource voice;
 
         void Start()
         {
@@ -16,6 +19,7 @@ namespace Puzventure.Rana
             {
                 baseMass = rb.mass;
             }
+            voice = GetComponent<AudioSource>();
         }
 
         public bool IsCarrying()
@@ -37,6 +41,11 @@ namespace Puzventure.Rana
             if (rb != null)
             {
                 rb.mass = baseMass + rune.Weight();
+            }
+
+            if (voice != null && pickupSound != null)
+            {
+                voice.PlayOneShot(pickupSound);
             }
         }
 
