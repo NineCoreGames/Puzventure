@@ -15,9 +15,11 @@ namespace Sevval
         private Rigidbody rb;
         private InputAction jumpAction;
         private PlayerInventory inventory;
+        private Collider playerCollider;
 
         void Start()
         {
+            playerCollider = GetComponent<Collider>();
             rb = GetComponent<Rigidbody>();
             inventory = GetComponent<PlayerInventory>();
 
@@ -35,7 +37,16 @@ namespace Sevval
 
             if (!jumpAction.WasPressedThisFrame()) return;
 
-            if (!IsGrounded()) return;
+            Debug.Log("SPACE ALGILANDI");
+
+            if (!IsGrounded())
+            {
+                Debug.Log("KARAKTER YERDE ALGILANMIYOR");
+                return;
+            }
+
+            Debug.Log("YERDE ALGILANDI - ZIPLAMA BAŞLIYOR");
+            Debug.Log("Rigidbody Mass: " + rb.mass);
 
             float weightMultiplier = 1f;
 
@@ -56,11 +67,24 @@ namespace Sevval
 
         bool IsGrounded()
         {
+            if (playerCollider == null) return false;
+
+            Bounds bounds = playerCollider.bounds;
+
+            Vector3 origin = new Vector3(
+                bounds.center.x,
+                bounds.min.y + 0.05f,
+                bounds.center.z
+            );
+
+            Debug.DrawRay(origin, Vector3.down * 0.5f, Color.green);
+
             return Physics.Raycast(
-                transform.position,
+                origin,
                 Vector3.down,
-                1.1f,
-                groundLayers
+                0.5f,
+                groundLayers,
+                QueryTriggerInteraction.Ignore
             );
         }
     }
