@@ -56,6 +56,16 @@ namespace Sevval {
 
             rb.isKinematic = false;
 
+            // Taşı fırlatılan nesne olarak işaretle
+            StoneProjectile projectile = GetComponent<StoneProjectile>();
+
+            if (projectile != null && CountsAsStone())
+            {
+                projectile.Launch();
+            }
+
+            // Oyuncunun baktığı yönü bul
+
             // Oyuncunun baktığı yönü bul
             Transform player = GameObject.FindGameObjectWithTag("Player").transform;
 

@@ -12,15 +12,18 @@ namespace Sevval
 
         void Update()
         {
-            if (inventory == null || inventoryText == null)
+            if (inventory == null)
                 return;
 
-            inventoryText.text =
-                "Wood: " + inventory.WoodCount + "\n" +
-                "Stone: " + inventory.StoneCount + "\n" +
-                "Potion: " + inventory.PotionCount;
+            if (inventoryText != null)
+            {
+                inventoryText.text = "Stone: " + inventory.StoneCount;
+            }
 
-            keyText.text = inventory.HasKey ? "Anahtar: Var" : "Anahtar: Yok";
+            if (keyText != null)
+            {
+                keyText.text = inventory.HasKey ? "1/1 Key" : "0/1 Key";
+            }
         }
     }
 }
