@@ -3,22 +3,25 @@ using System.Collections;
 
 public class FallingCube : MonoBehaviour
 {
-    [SerializeField] private float fallDelay = 1f; 
-    [SerializeField] private float destroyDelay = 2f; 
+    [SerializeField] private float fallDelay = 1f;
+    [SerializeField] private float hideDelay = 2f;     // eski destroyDelay
+    [SerializeField] private float respawnDelay = 3f;  // kaç saniye sonra geri gelsin
 
     private Rigidbody rb;
-    private bool isFalling = false;
+    private Collider col;
+    private Renderer[] renderers;
+    private Vector3 startPos;
+    private Quaternion startRot;
+    private bool isFalling;
 
     private void Start()
     {
-        
         rb = GetComponent<Rigidbody>();
-        
-        if (rb != null)
-        {
-            
-            rb.isKinematic = true;
-        }
+        col = GetComponent<Collider>();
+        renderers = GetComponentsInChildren<Renderer>();
+        startPos = transform.position;
+        startRot = transform.rotation;
+        rb.isKinematic = true;
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -27,7 +30,7 @@ public class FallingCube : MonoBehaviour
         if (collision.gameObject.CompareTag("Player") && !isFalling)
         {
             
-            Collider platformCollider = GetComponent<Collider>();
+            
             
             StartCoroutine(Fall());
         }
@@ -35,18 +38,25 @@ public class FallingCube : MonoBehaviour
 
     private IEnumerator Fall()
     {
-        isFalling = true; 
-
-        
+        isFalling = true;
         yield return new WaitForSeconds(fallDelay);
+        rb.isKinematic = false;                       // düşmeye başla
 
-        
-        if (rb != null)
-        {
-            rb.isKinematic = false;
-        }
+        yield return new WaitForSeconds(hideDelay);
+        SetVisible(false);                            // gizle
+        rb.linearVelocity = Vector3.zero;             // önce hızı sıfırla
+        rb.angularVelocity = Vector3.zero;
+        rb.isKinematic = true;                        // sonra kinematic yap
+        transform.SetPositionAndRotation(startPos, startRot);
 
-        
-        Destroy(gameObject, destroyDelay);
+        yield return new WaitForSeconds(respawnDelay);
+        SetVisible(true);                             // geri geldi
+        isFalling = false;
+    }
+    
+    private void SetVisible(bool on)
+    {
+        col.enabled = on;
+        foreach (var r in renderers) r.enabled = on;
     }
 }

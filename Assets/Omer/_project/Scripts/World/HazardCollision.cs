@@ -25,7 +25,7 @@ public class HazardCollision : MonoBehaviour
             {
                 // ...and give the camera a short bump
                 if (shake != null) shake.GenerateImpulse();
-                voice.PlayOneShot(hazardSound); // a short blip
+                if (voice != null && hazardSound != null) voice.PlayOneShot(hazardSound);
                 player.LoseKey();
             }
         }

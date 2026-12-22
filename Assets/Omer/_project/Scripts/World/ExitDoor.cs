@@ -9,6 +9,8 @@ public class ExitDoor : MonoBehaviour
     [SerializeField] private Popup popupPrefab;
     private bool isOpen = false;
     private AudioSource speaker; // new: on this same object
+    [SerializeField] private Round round;          // sahnedeki Round nesnesi
+    [SerializeField] private float winDelay = 1f;  // efektler görünsün diye kısa bekleme
     
 
     void Start()
@@ -44,6 +46,12 @@ public class ExitDoor : MonoBehaviour
     {
         isOpen = true;
         solidDoor.SetActive(false); 
-        Debug.Log("Kapı açıldı! Bölüm tamamlandı!");
+        StartCoroutine(Win());
+    }
+    private System.Collections.IEnumerator Win()
+    {
+        // Realtime: EndRound zamanı durduracağı için normal WaitForSeconds burada güvenli değil
+        yield return new WaitForSecondsRealtime(winDelay);
+        round.EndRound("Kapı açıldı! Kazandın!");
     }
 }
