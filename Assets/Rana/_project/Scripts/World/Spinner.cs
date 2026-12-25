@@ -1,10 +1,9 @@
 using UnityEngine;
 
-namespace Puzventure.Rana
+namespace Rana
 {
     public class Spinner : MonoBehaviour
     {
-
         [SerializeField] private float rotationSpeed = 90f;
 
         void Update()
