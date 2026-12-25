@@ -1,41 +1,44 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Puzventure.Azra
+public class A_PlayerJump : MonoBehaviour
 {
-    public class A_PlayerJump : MonoBehaviour
+    [SerializeField] private float jumpForce = 4f;
+    // Hangi layer'lar "zemin" sayilsin? Inspector'dan "Ground" secilecek
+    [SerializeField] private LayerMask groundLayers;
+    [SerializeField] private AudioClip jumpSound;   // YENI (W10): ziplama sesi
+
+    private Rigidbody rb;
+    private InputAction jumpAction;
+    private A_PlayerAnimator anim;    // ziplamayi gosteren script (W09)
+    private AudioSource voice;        // YENI (W10): oyuncunun hoparloru
+
+    void Start()
     {
-        [SerializeField] private float jumpForce = 4f;
+        rb = GetComponent<Rigidbody>();
+        jumpAction = InputSystem.actions.FindAction("Jump");
+        anim = GetComponent<A_PlayerAnimator>();   // yoksa null
+        voice = GetComponent<AudioSource>();       // YENI (W10)
+    }
 
-        // Hangi layer'lar "zemin" sayýlsýn? Inspector'dan "Ground" seçilecek
-        [SerializeField] private LayerMask groundLayers;
+    void Update()
+    {
+        // Space / gamepad A - sadece basildigi karede
+        if (!jumpAction.WasPressedThisFrame()) return;
+        // Havadaysa ziplama
+        if (!IsGrounded()) return;
 
-        private Rigidbody rb;
-        private InputAction jumpAction;
+        // Tek bir yukari itis (Impulse = anlik kuvvet)
+        rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        // govde de gostersin (W09)
+        if (anim != null) anim.Jumped();
+        // YENI (W10): ve duyulsun
+        if (voice != null && jumpSound != null) voice.PlayOneShot(jumpSound);
+    }
 
-        void Start()
-        {
-            rb = GetComponent<Rigidbody>();
-            jumpAction = InputSystem.actions.FindAction("Jump");
-        }
-
-        void Update()
-        {
-            // Space / gamepad A ? sadece basýldýðý karede
-            if (!jumpAction.WasPressedThisFrame()) return;
-
-            // Havadaysa zýplama
-            if (!IsGrounded()) return;
-
-            // Tek bir yukarý itiþ (Impulse = anlýk kuvvet)
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-        }
-
-        // Ayaðýmýzýn altýnda Ground var mý?
-        bool IsGrounded()
-        {
-            // Kapsülün merkezinden aþaðý 1.1m ýþýn ? Ground'a deðiyor mu?
-            return Physics.Raycast(transform.position, Vector3.down, 1.1f, groundLayers);
-        }
+    // Ayagimizin altinda Ground var mi?
+    bool IsGrounded()
+    {
+        return Physics.Raycast(transform.position, Vector3.down, 1.1f, groundLayers);
     }
 }

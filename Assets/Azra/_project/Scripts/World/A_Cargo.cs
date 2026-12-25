@@ -1,79 +1,74 @@
 using UnityEngine;
 
-namespace Puzventure.Azra
+public class A_Cargo : MonoBehaviour
 {
-    public class A_Cargo : MonoBehaviour
+    // YENI (W06): hafif mi agir mi? bir veri dosyasi karar verir
+    [SerializeField] private A_CargoType type;
+
+    [SerializeField] private float dropCooldown = 0.5f;
+    [SerializeField] private float dropPushUp = 2f;
+    [SerializeField] private float dropPushBack = 1f;
+
+    private Rigidbody rb;
+    private Collider boxCollider;   // fiziksel govde
+    private Collider pickupRange;   // alma menzili (trigger)
+    private float dropTime;
+
+    void Awake()
     {
-        [SerializeField] private float dropCooldown = 0.5f;
-        [SerializeField] private float dropPushUp = 2f;
-        [SerializeField] private float dropPushBack = 1f;
-
-        private Rigidbody rb;
-        private Collider boxCollider;
-        private Collider pickupRange;
-        private float dropTime;
-
-        void Awake()
+        // Tum component'leri bir kere bul
+        rb = GetComponent<Rigidbody>();
+        Collider[] colliders = GetComponents<Collider>();
+        foreach (Collider c in colliders)
         {
-            // Tüm component'leri bir kere bul, sonra hýzlý eriþ
-            rb = GetComponent<Rigidbody>();
-            boxCollider = GetComponent<BoxCollider>();
-
-            // Sphere Collider = pickup range (trigger)
-            // Ýki collider'ýmýz var: Box (fizik) + Sphere (trigger)
-            // GetComponents ile hepsini al, trigger olaný bul
-            Collider[] colliders = GetComponents<Collider>();
-            foreach (Collider c in colliders)
-            {
-                if (c.isTrigger) pickupRange = c;
-                else boxCollider = c;
-            }
+            if (c.isTrigger) pickupRange = c;
+            else boxCollider = c;
         }
 
-        // PlayerCarry soruyor: "Bu idol alýnabilir mi?"
-        public bool CanBePickedUp()
-        {
-            // Az önce düþmüþse (0.5 saniye içinde), hayýr
-            return Time.time - dropTime > dropCooldown;
-        }
+        // YENI: Type bos mu? kirmizi yazsin (W03'teki sessiz bos slot gibi olmasin)
+        if (type == null) Debug.LogError(name + ": no Cargo Type");
+    }
 
-        // Oyuncu aldýðýnda çaðrýlýr
-        public void PickUp(Transform carryPoint)
-        {
-            // Fizik durur — biz taþýyacaðýz
-            rb.isKinematic = true;
+    // YENI: bu tas kac puan, ne kadar agir? cevabi turu verir
+    public int Points()
+    {
+        return type.Points();
+    }
 
-            // Collider'lar kapanýr — kafada takýlmasýn, bir daha alýnmasýn
-            boxCollider.enabled = false;
-            if (pickupRange != null) pickupRange.enabled = false;
+    public float Weight()
+    {
+        return type.Weight();
+    }
 
-            // Oyuncunun child'ý olur — kafasýnda taþýnýr
-            transform.SetParent(carryPoint);
+    // PlayerCarry soruyor: "Bu idol alinabilir mi?"
+    public bool CanBePickedUp()
+    {
+        return Time.time - dropTime > dropCooldown;
+    }
 
-            // Tam CarryPoint'in üstüne otur
-            transform.localPosition = Vector3.zero;
-            transform.localRotation = Quaternion.identity;
-        }
+    // Oyuncu aldiginda cagrilir
+    public void PickUp(Transform carryPoint)
+    {
+        rb.isKinematic = true;                       // fizik durur
+        boxCollider.enabled = false;                 // kafada takilmasin
+        if (pickupRange != null) pickupRange.enabled = false;
+        transform.SetParent(carryPoint);             // oyuncunun child'i olur
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+    }
 
-        // Oyuncu düþürdüðünde çaðrýlýr
-        public void Drop()
-        {
-            // Parent'tan çýk — artýk oyuncunun child'ý deðil
-            transform.SetParent(null);
+    // Oyuncu dusurdugunde cagrilir
+    public void Drop()
+    {
+        transform.SetParent(null);                   // serbest
+        rb.isKinematic = false;                      // fizik tekrar
+        boxCollider.enabled = true;
+        if (pickupRange != null) pickupRange.enabled = true;
 
-            // Fizik tekrar açýlýr
-            rb.isKinematic = false;
+        // hafif yukari ve geriye itme
+        Vector3 push = Vector3.up * dropPushUp + transform.forward * -dropPushBack;
+        rb.linearVelocity = push;                    // Unity 6 API
 
-            // Collider'lar geri açýlýr
-            boxCollider.enabled = true;
-            if (pickupRange != null) pickupRange.enabled = true;
-
-            // Hafif yukarý ve geriye itme
-            Vector3 push = Vector3.up * dropPushUp + transform.forward * -dropPushBack;
-            rb.linearVelocity = push;    // Unity 6 doðru API (W1 Sayfa 10)
-
-            // Kýsa bir süre tekrar alýnmasýn
-            dropTime = Time.time;
-        }
+        dropTime = Time.time;                        // kisa sure tekrar alinmasin
     }
 }
