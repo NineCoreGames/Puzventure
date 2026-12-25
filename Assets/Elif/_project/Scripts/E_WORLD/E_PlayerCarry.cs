@@ -1,35 +1,62 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-namespace Puzventure.Elif
+public class E_PlayerCarry : MonoBehaviour
 {
-    public class PlayerCarry : MonoBehaviour
+    [SerializeField] private Transform carryPoint;
+    [SerializeField] private int maxCarry = 4;
+    [SerializeField] private float stackSpacing = 0.6f;
+    [SerializeField] private AudioClip pickupSound;  // yeni
+
+    private readonly List<E_Cargo> carried = new List<E_Cargo>();
+    private Rigidbody rb;
+    private float baseMass;
+    private AudioSource voice;  // yeni: oyuncunun hoparlörü
+
+    void Start()
     {
-        [SerializeField] private Transform carryPoint;
-        private Cargo carried;
+        rb = GetComponent<Rigidbody>();
+        baseMass = rb.mass;
+        voice = GetComponent<AudioSource>();  // yeni
+    }
 
-        public bool IsCarrying() => carried != null;
+    public bool IsCarrying() => carried.Count > 0;
 
-        public void DropCargo()
-        {
-            if (!IsCarrying()) return;
-            carried.Drop();
-            carried = null;
-        }
+    public void DropCargo()
+    {
+        foreach (E_Cargo cargo in carried)
+            cargo.Drop();
+        carried.Clear();
+        UpdateMass();
+    }
 
-        public Cargo HandOver()
-        {
-            Cargo cargo = carried;
-            carried = null;
-            return cargo;
-        }
+    public E_Cargo HandOver()
+    {
+        if (carried.Count == 0) return null;
+        E_Cargo top = carried[carried.Count - 1];
+        carried.RemoveAt(carried.Count - 1);
+        UpdateMass();
+        return top;
+    }
 
-        void OnTriggerEnter(Collider other)
-        {
-            Cargo cargo = other.GetComponent<Cargo>();
-            if (cargo == null || IsCarrying() || !cargo.CanBePickedUp()) return;
+    void OnTriggerEnter(Collider other)
+    {
+        E_Cargo cargo = other.GetComponent<E_Cargo>();
+        if (cargo == null || carried.Count >= maxCarry || !cargo.CanBePickedUp()) return;
 
-            carried = cargo;
-            cargo.PickUp(carryPoint);
-        }
+        cargo.PickUp(carryPoint);
+        cargo.transform.localPosition = Vector3.up * (stackSpacing * carried.Count);
+        carried.Add(cargo);
+        UpdateMass();
+        voice.PlayOneShot(pickupSound);  // yeni: kısa bir blip
+    }
+
+    // ağır rün, ağır oyuncu
+    void UpdateMass()
+    {
+        float extra = 0f;
+        foreach (E_Cargo cargo in carried)
+            extra += cargo.Weight();
+        rb.mass = baseMass + extra;
     }
 }

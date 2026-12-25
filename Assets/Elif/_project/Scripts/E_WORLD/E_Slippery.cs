@@ -1,21 +1,18 @@
 using UnityEngine;
 
-namespace Puzventure.Elif
+public class E_Slippery : MonoBehaviour
 {
-    public class Slippery : MonoBehaviour
+    [SerializeField] private float grip = 0.04f;
+
+    void OnCollisionEnter(Collision hit)
     {
-        [SerializeField] private float grip = 0.04f;
+        E_PlayerMove move = hit.collider.GetComponent<E_PlayerMove>();
+        if (move != null) move.SetGrip(grip);
+    }
 
-        void OnCollisionEnter(Collision hit)
-        {
-            PlayerMove move = hit.collider.GetComponent<PlayerMove>();
-            if (move != null) move.SetGrip(grip);
-        }
-
-        void OnCollisionExit(Collision hit)
-        {
-            PlayerMove move = hit.collider.GetComponent<PlayerMove>();
-            if (move != null) move.SetGrip(1f);
-        }
+    void OnCollisionExit(Collision hit)
+    {
+        E_PlayerMove move = hit.collider.GetComponent<E_PlayerMove>();
+        if (move != null) move.SetGrip(1f);
     }
 }

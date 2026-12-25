@@ -1,22 +1,19 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Puzventure.Elif
+public class E_PlayerDrop : MonoBehaviour
 {
-    public class PlayerDrop : MonoBehaviour
+    private E_PlayerCarry carry;
+    private InputAction dropAction;
+
+    void Start()
     {
-        private PlayerCarry carry;
-        private InputAction dropAction;
+        carry = GetComponent<E_PlayerCarry>();
+        dropAction = InputSystem.actions.FindAction("Interact");
+    }
 
-        void Start()
-        {
-            carry = GetComponent<PlayerCarry>();
-            dropAction = InputSystem.actions.FindAction("Interact");
-        }
-
-        void Update()
-        {
-            if (dropAction.WasPressedThisFrame()) carry.DropCargo();
-        }
+    void Update()
+    {
+        if (dropAction.WasPressedThisFrame()) carry.DropCargo();
     }
 }
