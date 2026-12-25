@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!243 &-7281548110599822208
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Music
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 5e2e27dab80f37a4ca54da085b889b60
+  m_Children: []
+  m_Volume: 67210ddb88a2e3b48b9106254cbd5367
+  m_Pitch: 66fe4dab457422042a8facb1e6ab85ac
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -3380215520995838463}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &-4957170747731307622
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 8d9424d31f3a8d543b730e68e3b7ba0f
+  m_EffectName: Attenuation
+  m_MixLevel: 3644ccc0679e3574fb91e1517904ff3e
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!244 &-3380215520995838463
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 7168393c267ee704a900fbe2a7cc29ab
+  m_EffectName: Attenuation
+  m_MixLevel: 41b452473c8e8f045b30a8a7180faed5
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &-1096210754910820132
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SFX
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: e7aa94f5b729fe74889cc422f3336ab2
+  m_Children: []
+  m_Volume: 7326ec4f991e10141bc5be40c89adb37
+  m_Pitch: 72fbf7be5c29ee9498f6afd630d3ca35
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -4957170747731307622}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!241 &24100000
+AudioMixerController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GameMixer
+  m_OutputGroup: {fileID: 0}
+  m_MasterGroup: {fileID: 24300002}
+  m_Snapshots:
+  - {fileID: 24500006}
+  m_StartSnapshot: {fileID: 24500006}
+  m_SuspendThreshold: -80
+  m_EnableSuspend: 1
+  m_UpdateMode: 0
+  m_ExposedParameters:
+  - guid: 67210ddb88a2e3b48b9106254cbd5367
+    name: MusicVolume
+  - guid: 7326ec4f991e10141bc5be40c89adb37
+    name: SfxVolume
+  m_AudioMixerGroupViews:
+  - guids:
+    - 2e875fb06cff0434ba99c45dec338e0d
+    - 5e2e27dab80f37a4ca54da085b889b60
+    - e7aa94f5b729fe74889cc422f3336ab2
+    name: View
+  m_CurrentViewIndex: 0
+  m_TargetSnapshot: {fileID: 24500006}
+--- !u!243 &24300002
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Master
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 2e875fb06cff0434ba99c45dec338e0d
+  m_Children:
+  - {fileID: -7281548110599822208}
+  - {fileID: -1096210754910820132}
+  m_Volume: 6417ef15c67fed446848878230e1bfb2
+  m_Pitch: 2af41a4424724db4f8389c6a0342b6bd
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 24400004}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &24400004
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: e2071fbd4853b4040861fcb0a9ccb1c7
+  m_EffectName: Attenuation
+  m_MixLevel: 320305fc220e9754a8d4e034f76e7ad5
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!245 &24500006
+AudioMixerSnapshotController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Snapshot
+  m_AudioMixer: {fileID: 24100000}
+  m_SnapshotID: 3a9f1b91069b9ca40b2672f45690d1e5
+  m_FloatValues: {}
+  m_TransitionOverrides: {}

@@ -1,54 +1,78 @@
 using UnityEngine;
 
-namespace Puzventure.Berfin
+namespace Berfin
 {
-    public class RuneCarrier : MonoBehaviour
+    public class RuneCarrier : MonoBehaviour //rün taşıma bırakma sırasındaki süreçler runıtem ve player arasıdna köprüdür.
     {
-        [Header("Socket References")]
-        [Tooltip("Rünün sabitleneceği baş üstü noktası")]
-        [SerializeField] private Transform carrySocket;
+        [Header("Carry Socket")]
+        [SerializeField] private Transform carryPoint;
 
-        private RuneItem activeRune;
-        private float pickupCooldownTimer = 0f;
+        [Header("Sound")]
+        [SerializeField] private AudioClip pickupSound;
 
-        public bool HasRune => activeRune != null;
+        private RuneItem carriedRune;//taşınan rün nesnesinin hafızaki yeri
+        private Rigidbody rb;
+        private AudioSource voice;
+        private float baseMass;//ründen önceki ağırlık
 
-        void Update()
+        public bool HasRune => carriedRune != null;
+
+        private void Start() //başlangıç kütlesini kaydeder.
         {
-            if (pickupCooldownTimer > 0f)
+            rb = GetComponent<Rigidbody>();
+            voice = GetComponent<AudioSource>();
+            if (rb != null)
             {
-                pickupCooldownTimer -= Time.deltaTime;
+                baseMass = rb.mass;
             }
         }
 
-        private void OnTriggerEnter(Collider other)
+        private void OnTriggerEnter(Collider other) //rünü yerden alma
         {
-            if (HasRune || pickupCooldownTimer > 0f) return;
+            if (HasRune) return;//tek sferde tek rün taşınır
 
-            // Çarpan nesnede rün bileşeni var mı kontrolü
             if (other.TryGetComponent<RuneItem>(out var rune))
             {
-                activeRune = rune;
-                rune.AttachToCarrier(carrySocket);
+                if (!rune.CanBePickedUp()) return;
+
+                carriedRune = rune;
+                carriedRune.PickUp(carryPoint != null ? carryPoint : transform);
+
+                if (voice != null && pickupSound != null)
+                {
+                    voice.PlayOneShot(pickupSound);
+                }
+
+                // Karakteri ağırlaştır: Hafifte 1+0=1, Ağırda 1+1=2 kg kütle
+                if (rb != null)
+                {
+                    rb.mass = baseMass + rune.Weight;
+                }
             }
         }
 
-        public void DropActiveRune()
+        public void DropActiveRune() //rünü yere bırakma
         {
             if (!HasRune) return;
 
-            activeRune.ReleaseRune();
-            activeRune = null;
-            pickupCooldownTimer = 1.0f; // Düşürüldükten sonra anında geri kapmayı önleyen süre
+            carriedRune.Drop();
+            carriedRune = null;
+
+            // Kütleyi normale döndür
+            if (rb != null) rb.mass = baseMass;
         }
 
-        public RuneItem DeliverRune()
+        public RuneItem DeliverRune() //teslim etme...
         {
             if (!HasRune) return null;
 
-            RuneItem completedRune = activeRune;
-            activeRune = null;
-            return completedRune;
+            RuneItem delivered = carriedRune;
+            carriedRune = null;
+
+            // Kütleyi normale döndür
+            if (rb != null) rb.mass = baseMass;
+
+            return delivered;
         }
     }
 }

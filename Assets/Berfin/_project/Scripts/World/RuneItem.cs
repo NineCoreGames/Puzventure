@@ -1,49 +1,61 @@
 using UnityEngine;
 
-namespace Puzventure.Berfin
+namespace Berfin
 {
-    [RequireComponent(typeof(Rigidbody), typeof(Collider))]
-    public class RuneItem : MonoBehaviour
+    [RequireComponent(typeof(Rigidbody))]
+    public class RuneItem : MonoBehaviour //nesne yönetim scriptimiz..!
     {
-        [Header("Rune State")]
-        [SerializeField] private bool isCarried = false;
+        [Header("Data Type")]
+        [SerializeField] private RuneType type;
 
-        private Rigidbody runeRb;
-        private Collider runeCollider;
+        private Rigidbody rb;
+        private Collider boxCol;
+        private Collider triggerCol;
+        private float canPickUpAt;
 
-        public bool IsCarried => isCarried;
+        public int Points => type != null ? type.Points : 1;
+        public float Weight => type != null ? type.Weight : 0f;
 
-        void Awake()
+        private void Awake()
         {
-            runeRb = GetComponent<Rigidbody>();
-            runeCollider = GetComponent<Collider>();
+            rb = GetComponent<Rigidbody>();
+            boxCol = GetComponent<BoxCollider>();
+            triggerCol = GetComponent<SphereCollider>();
+
+            if (type == null)
+            {
+                Debug.LogError($"{name}: Rune Type atanmamış!", this);
+            }
         }
 
-        /// <summary>
-        /// Karakter rünü aldığında çağrılır: fizik etkilerini kapatır ve taşıyıcıya sabitler.
-        /// </summary>
-        public void AttachToCarrier(Transform mountPoint)
+        public bool CanBePickedUp() //gecikme kontrolü, rünü hemen tekrar almasını engellmek
         {
-            isCarried = true;
-            runeRb.isKinematic = true;
-            runeCollider.enabled = false;
+            return Time.time > canPickUpAt;
+        }
 
-            transform.SetParent(mountPoint);
+        public void PickUp(Transform carryPoint) //rünün alınma anı...
+        {
+            rb.isKinematic = true; //rün alındığında fiziksel kuvvetler kapanır
+            if (boxCol != null) boxCol.enabled = false; 
+            if (triggerCol != null) triggerCol.enabled = false; //çarpışma özellikleri kapatılır
+
+            transform.SetParent(carryPoint);
             transform.localPosition = Vector3.zero;
             transform.localRotation = Quaternion.identity;
         }
 
-        /// <summary>
-        /// Rün düşürüldüğünde fizik kurallarını ve serbest hareketi geri yükler.
-        /// </summary>
-        public void ReleaseRune()
+        public void Drop() //rünün bırakılma anı
         {
-            isCarried = false;
-            transform.SetParent(null);
+            transform.SetParent(null); //bırakılınca playerla olan ebeveyn bağı kopar.
+            if (boxCol != null) boxCol.enabled = true;
+            if (triggerCol != null) triggerCol.enabled = true;
 
-            runeCollider.enabled = true;
-            runeRb.isKinematic = false;
-            runeRb.linearVelocity = Vector3.zero;
+            rb.isKinematic = false;
+            Vector3 push = -transform.forward + Vector3.up;
+            rb.AddForce(push * 3f, ForceMode.Impulse);
+
+            canPickUpAt = Time.time + 0.5f;
         }
     }
 }
+//transform.SetParent(): Bir objeyi başka bir objenin çocuğu yapmak için kullanılır
