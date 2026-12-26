@@ -17,7 +17,8 @@ namespace Puzventure.Gokturk
         {
             rb = GetComponent<Rigidbody>();
             rb.interpolation = RigidbodyInterpolation.Interpolate;
-            rb.freezeRotation = true; // collisions can't twist the player
+            rb.freezeRotation = true;
+
             yaw = transform.eulerAngles.y;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -29,13 +30,19 @@ namespace Puzventure.Gokturk
             yaw += look.x;
             pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
 
-            // world rotation: no longer depends on the body's physics rotation
             cameraTarget.rotation = Quaternion.Euler(pitch, yaw, 0f);
         }
 
         void FixedUpdate()
         {
             rb.MoveRotation(Quaternion.Euler(0f, yaw, 0f));
+        }
+
+        public void DisableLook()
+        {
+            enabled = false;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
     }
 }

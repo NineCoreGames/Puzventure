@@ -1,16 +1,28 @@
+using Puzventure.Gokturk;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
 
-namespace Sevval {
+namespace Sevval
+{
     public class GameOver : MonoBehaviour
     {
         [SerializeField] private TMP_Text resultText;
-        [SerializeField] private GameOver gameOver;
+        [SerializeField] private PlayerLook playerLook;
 
         public void Show()
         {
             resultText.text = "GAME OVER";
+
+            if (playerLook != null)
+            {
+                playerLook.DisableLook();
+            }
+            else
+            {
+                Debug.LogWarning("PlayerLook referansı atanmamış!");
+            }
+
             gameObject.SetActive(true);
         }
 
