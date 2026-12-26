@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 namespace Puzventure.Rana
@@ -10,9 +11,21 @@ namespace Puzventure.Rana
         [SerializeField] private Transform[] patrolPoints;
         [SerializeField] private Wave[] waves;
         [SerializeField] private float timeBetweenWaves = 5f;
+        [SerializeField] private TMP_Text waveText;
+        [SerializeField] private AudioClip warnSound;
+
+        private AudioSource speaker;
+
+        private void Awake()
+        {
+            speaker = GetComponent<AudioSource>();
+        }
 
         private void Start()
         {
+            if (waveText != null)
+                waveText.text = string.Empty;
+
             StartCoroutine(RunWaves());
         }
 
@@ -24,6 +37,12 @@ namespace Puzventure.Rana
             for (int w = 0; w < waves.Length; w++)
             {
                 Wave wave = waves[w];
+
+                if (waveText != null)
+                    waveText.text = $"Wave {w + 1}/{waves.Length}";
+
+                if (speaker != null && warnSound != null)
+                    speaker.PlayOneShot(warnSound);
 
                 for (int i = 0; i < wave.enemyCount; i++)
                 {
