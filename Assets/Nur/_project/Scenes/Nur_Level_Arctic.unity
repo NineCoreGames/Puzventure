@@ -4045,7 +4045,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &654414450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4986,7 +4986,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &775403506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5215,6 +5215,8 @@ GameObject:
   - component: {fileID: 788985676}
   - component: {fileID: 788985677}
   - component: {fileID: 788985678}
+  - component: {fileID: 788985680}
+  - component: {fileID: 788985679}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -5317,6 +5319,7 @@ Transform:
   m_Children:
   - {fileID: 2083470352}
   - {fileID: 886877999}
+  - {fileID: 1301307342}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &788985672
@@ -5351,7 +5354,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788985667}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 19ab1931160578c4091df14ca0b3a8c3, type: 3}
   m_Name: 
@@ -5512,6 +5515,40 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &788985679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788985667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 161a11db000214eba991e79bd3762bd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Puzventure.Gokturk.PlayerMove
+  maxSpeed: 5
+  acceleration: 40
+  groundCheckExtra: 0.1
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &788985680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788985667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67261e7ff09e94d309091149c40cb1d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Puzventure.Gokturk.PlayerLook
+  cameraTarget: {fileID: 1301307342}
+  sensitivity: 0.1
+  minPitch: -40
+  maxPitch: 70
 --- !u!1 &796978565
 GameObject:
   m_ObjectHideFlags: 0
@@ -8844,6 +8881,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1301307341
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1301307342}
+  m_Layer: 0
+  m_Name: TrackingPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1301307342
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301307341}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.32, z: -0.82}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 788985671}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1304700565
 GameObject:
   m_ObjectHideFlags: 0
@@ -12296,7 +12364,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1704527873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16582,7 +16650,7 @@ Transform:
   m_GameObject: {fileID: 2066803027}
   serializedVersion: 2
   m_LocalRotation: {x: -0.000000042146844, y: 1.0658142e-14, z: 4.4920704e-22, w: 1}
-  m_LocalPosition: {x: -16.6, y: 4, z: -106.54}
+  m_LocalPosition: {x: -16.1, y: 5.32, z: -101.36}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16832,6 +16900,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 788985671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2093637335
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 483993423370283815, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_Name
+      value: CinemachineCamera
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -16.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -101.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8484755983456825439, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
+      propertyPath: Target.TrackingTarget
+      value: 
+      objectReference: {fileID: 1301307342}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
 --- !u!1 &2109544376
 GameObject:
   m_ObjectHideFlags: 0
@@ -17175,6 +17304,7 @@ SceneRoots:
   - {fileID: 339811544}
   - {fileID: 1038381433}
   - {fileID: 2109544380}
+  - {fileID: 2093637335}
   - {fileID: 1813518363}
   - {fileID: 1704527877}
   - {fileID: 654414452}
