@@ -5556,6 +5556,7 @@ GameObject:
   - component: {fileID: 769111396}
   - component: {fileID: 769111395}
   - component: {fileID: 769111399}
+  - component: {fileID: 769111400}
   m_Layer: 3
   m_Name: Icy (1)
   m_TagString: Untagged
@@ -5663,11 +5664,24 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 769111393}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 23b76e4e6ce198c41a1fba368bb2d60e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sevval.Slippery
+  grip: 0.04
+--- !u!114 &769111400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769111393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c69acd795a45a49ebb9aa6f084f877b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Puzventure.Gokturk.Slippery
   grip: 0.04
 --- !u!1 &772103835
 GameObject:

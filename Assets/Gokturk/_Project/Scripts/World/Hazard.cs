@@ -6,6 +6,7 @@ namespace Puzventure.Gokturk
 {
     public class Hazard : MonoBehaviour
     {
+        [SerializeField] private GameManager gameManager;
 
         // solid hazard (player bumps into it)
         void OnCollisionEnter(Collision collision)
@@ -16,8 +17,10 @@ namespace Puzventure.Gokturk
         // trigger hazard (player passes into it)
         void OnTriggerEnter(Collider other)
         {
-
-            TryRestart(other);
+            if (other.CompareTag("Player"))
+        {
+            GameManager.Instance.GameOver();
+        }
         }
 
         private void TryRestart(Collider other)
