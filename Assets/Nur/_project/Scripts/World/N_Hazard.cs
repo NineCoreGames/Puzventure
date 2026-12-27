@@ -37,9 +37,16 @@ public class N_Hazard : MonoBehaviour
 
         if (!instantDeath && carry != null && carry.IsCarrying())
         {
+            Debug.Log("Kargo dusuruldu. Sebep: " + gameObject.name, this);
+
             carry.DropCargo();
             return;
         }
+
+        Debug.LogWarning(
+            "OYUNCUYU YENIDEN BASLATAN NESNE: " + gameObject.name,
+            this
+        );
 
         restarting = true;
 
@@ -64,6 +71,8 @@ public class N_Hazard : MonoBehaviour
     IEnumerator RestartLevel()
     {
         yield return new WaitForSeconds(0.3f);
+
+        Debug.Log("Bolum yeniden baslatiliyor!");
 
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().name
