@@ -11,7 +11,7 @@ namespace Puzventure.Rana
 
         private NavMeshAgent agent;
         private Transform player;
-        private ExplorerCarry carry;
+        private Transform carryPoint;
         private bool chasing;
 
         void Awake()
@@ -25,7 +25,7 @@ namespace Puzventure.Rana
             if (playerObj != null)
             {
                 player = playerObj.transform;
-                carry = playerObj.GetComponent<ExplorerCarry>();
+                carryPoint = FindCarryPoint(player);
             }
 
             GoToRandomPoint();
@@ -44,7 +44,7 @@ namespace Puzventure.Rana
         {
             if (agent == null || !agent.isOnNavMesh) return;
 
-            bool wants = player != null && (carry == null || HasCargo());
+            bool wants = player != null && HasCargo();
             float distance = player != null
                 ? Vector3.Distance(transform.position, player.position)
                 : float.MaxValue;
@@ -56,6 +56,7 @@ namespace Puzventure.Rana
             else if (chasing && (!wants || distance > loseRange))
             {
                 chasing = false;
+                agent.ResetPath();
                 GoToRandomPoint();
             }
 
@@ -71,9 +72,21 @@ namespace Puzventure.Rana
 
         private bool HasCargo()
         {
-            // ExplorerCarry icindeki mevcut alan/ozellik adina gore guncelleyebiliriz:
-            // Ornek: return carry.IsCarrying; veya carry.CurrentCargo != null;
-            return true;
+            return carryPoint != null && carryPoint.childCount > 0;
+        }
+
+        private Transform FindCarryPoint(Transform root)
+        {
+            Transform direct = root.Find("CarryPoint");
+            if (direct != null) return direct;
+
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (t.name == "CarryPoint")
+                    return t;
+            }
+
+            return null;
         }
 
         void GoToRandomPoint()
