@@ -10,6 +10,8 @@ public class KeyItem : MonoBehaviour
     private bool isPickedUp = false;
     private Spinner spinner;
     private Bobber bobber;
+    [SerializeField] private string keyId = "DoorKey"; // DoorLock'taki Key Id ile aynı
+    private KeyRing ring;
 
     private void Start()
     {
@@ -28,6 +30,8 @@ public class KeyItem : MonoBehaviour
             if (player != null)
             {
                 player.PickUpKey(this);
+                ring = KeyRing.Find(other, true);
+                if (ring != null) ring.Add(keyId);
                 isPickedUp = true;
                 triggerCollider.enabled = false;
 
@@ -43,6 +47,7 @@ public class KeyItem : MonoBehaviour
 
     public void ResetToPad()
     {
+        if (ring != null) ring.TryUse(keyId, true);
         isPickedUp = false;
         transform.SetParent(null); 
         transform.position = startPosition; 
@@ -51,5 +56,12 @@ public class KeyItem : MonoBehaviour
 
         if (spinner != null) spinner.enabled = true;
         if (bobber != null) bobber.enabled = true;
+    }
+    
+    // Kilit açılınca taşınan anahtarı yok eder
+    public void UseOnDoor()
+    {
+        PlayerStatus player = GetComponentInParent<PlayerStatus>();
+        if (player != null) player.UseKey();
     }
 }
