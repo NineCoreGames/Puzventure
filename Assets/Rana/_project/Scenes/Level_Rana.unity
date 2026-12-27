@@ -1573,7 +1573,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6018050464839093672, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: sceneToLoad
-      value: Level_1 (gokturk)
+      value: hakan
       objectReference: {fileID: 0}
     - target: {fileID: 6747898617820119134, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_Name
