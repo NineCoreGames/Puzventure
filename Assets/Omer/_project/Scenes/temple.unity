@@ -7276,7 +7276,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3324596894371980364, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.53
+      value: 0.33
       objectReference: {fileID: 0}
     - target: {fileID: 3939674671520881907, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7355,12 +7355,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6018050464839093672, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
+      propertyPath: lockedDoor
+      value: 
+      objectReference: {fileID: 998503984}
+    - target: {fileID: 6018050464839093672, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: sceneToLoad
       value: Nur_Level_Arctic
       objectReference: {fileID: 0}
     - target: {fileID: 6041118300368512702, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_Size.y
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6747898617820119134, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_Name

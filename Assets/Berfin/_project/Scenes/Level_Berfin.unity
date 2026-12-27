@@ -5774,12 +5774,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6018050464839093672, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
+      propertyPath: lockedDoor
+      value: 
+      objectReference: {fileID: 1313056425}
+    - target: {fileID: 6018050464839093672, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: sceneToLoad
       value: Elif
       objectReference: {fileID: 0}
     - target: {fileID: 6041118300368512702, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_Size.y
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6747898617820119134, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_Name
