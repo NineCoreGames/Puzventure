@@ -683,7 +683,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.0299997
+      value: -31.84
       objectReference: {fileID: 0}
     - target: {fileID: 4808041723875713070, guid: 6502796b26713426d9521865d0b1a39a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10405,7 +10405,7 @@ Transform:
   m_GameObject: {fileID: 1228931278}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 7, z: -5.0299997}
+  m_LocalPosition: {x: 0.5, y: 7, z: -31.84}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15992,7 +15992,7 @@ Transform:
   m_GameObject: {fileID: 1776901082}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 7, z: -1.03}
+  m_LocalPosition: {x: 0, y: 7, z: -27.84}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17940,7 +17940,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -2199022595074358499, guid: e4aa8d2f843484bf084967dcd21883dd, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 4b94da1eccfa547de839ee2337d4401a, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.4
   m_Pitch: 1

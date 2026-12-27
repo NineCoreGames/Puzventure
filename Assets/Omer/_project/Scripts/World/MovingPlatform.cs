@@ -2,6 +2,10 @@ using UnityEngine;
 
 namespace Puzventure.Omer
 {
+    // Only moves the platform. Carrying the player is PlayerMove's job:
+    // it measures the ground's speed and adds it to the player's own.
+    // Do not parent the player to the platform: moving the parent of an
+    // interpolated Rigidbody overwrites its position and slows it down.
     public class MovingPlatform : MonoBehaviour
     {
         [SerializeField] private float distance = 3f;
@@ -9,33 +13,24 @@ namespace Puzventure.Omer
         [SerializeField] private Vector3 moveDirection = Vector3.right; 
 
         private Vector3 startPosition;
-        private Collider platformCollider;
+        private Rigidbody rb;
 
-        private void Start()
+        private void Awake()
         {
+            // kinematic: moved by this script, not by gravity or pushes
+            if (!TryGetComponent(out rb)) rb = gameObject.AddComponent<Rigidbody>();
+            rb.isKinematic = true;
+            rb.interpolation = RigidbodyInterpolation.Interpolate;
+
             startPosition = transform.position;
-            platformCollider = GetComponent<Collider>();
             moveDirection = moveDirection.normalized; 
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
-            float offset = Mathf.Sin(Time.time * speed) * distance;
-            transform.position = startPosition + (moveDirection * offset);
-        }
-        
-        private void OnCollisionEnter(Collision collision)
-        {
-            if (!collision.gameObject.CompareTag("Player")) return;
-            if (collision.collider.bounds.min.y < platformCollider.bounds.max.y - 0.1f) return;
-
-            collision.transform.SetParent(transform);
-        }
-        
-        private void OnCollisionExit(Collision collision)
-        {
-            if (!collision.gameObject.CompareTag("Player")) return;
-            collision.transform.SetParent(null);
+            // physics steps, so the speed does not depend on the frame rate
+            float offset = Mathf.Sin(Time.fixedTime * speed) * distance;
+            rb.MovePosition(startPosition + (moveDirection * offset));
         }
     }
 }
