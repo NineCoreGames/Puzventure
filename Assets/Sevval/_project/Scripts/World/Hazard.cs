@@ -1,26 +1,59 @@
+
 using UnityEngine;
 using Unity.Cinemachine;
 
-namespace Sevval {
+namespace Sevval
+{
     public class Hazard : MonoBehaviour
     {
-        private CinemachineImpulseSource shake; // null = no shake
+        public enum HazardType
+        {
+            Spider,
+            Water
+        }
+
+        [Header("Hazard Settings")]
+        public HazardType hazardType;
+
+        [Header("Game Over")]
+        [SerializeField] private GameOver gameOver;
+
+        private CinemachineImpulseSource shake;
+
         void Start()
         {
-            // the Impulse Source on this same hazard, if it has one
             shake = GetComponent<CinemachineImpulseSource>();
         }
+
         void OnTriggerEnter(Collider other)
         {
-            // Who? the courier, carrying cargo
             PlayerCarry carry = other.GetComponent<PlayerCarry>();
+
             if (carry == null) return;
-            if (!carry.IsCarrying()) return;
-            // Act: knock the cargo off
-            carry.DropCargo();
-            Debug.Log(name + " knocked the cargo off!");
-            // ...and give the camera a short bump
-            if (shake != null) shake.GenerateImpulse();
+
+            if (hazardType == HazardType.Spider)
+            {
+                if (!carry.IsCarrying()) return;
+
+                carry.DropCargo();
+
+                Debug.Log(name + " knocked the cargo off!");
+
+                if (shake != null)
+                    shake.GenerateImpulse();
+            }
+
+            else if (hazardType == HazardType.Water)
+            {
+                if (gameOver != null)
+                {
+                    gameOver.Show();
+                }
+                else
+                {
+                    Debug.LogError("GameOver referansı atanmamış!");
+                }
+            }
         }
     }
 }
