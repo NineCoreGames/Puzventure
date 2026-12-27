@@ -8092,11 +8092,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 508bb14fae6945742baa7c373957d232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::N_DeliveryZone
-  requiredCargo: 2
-  deliverSound: {fileID: 0}
-  burstPrefab: {fileID: 0}
-  popupPrefab: {fileID: 0}
-  finishDoor: {fileID: 0}
 --- !u!65 &917607873
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9532,7 +9527,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 25.8, y: 0.3, z: 91.9}
-  m_LocalScale: {x: 5, y: 0.5, z: 5}
+  m_LocalScale: {x: 6, y: 0.5, z: 9}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 917607871}
@@ -10854,7 +10849,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5259321485387975468, guid: 09e44339ae9ca441f9ddd6e5975fa0fd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 5259321485387975468, guid: 09e44339ae9ca441f9ddd6e5975fa0fd, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10862,7 +10857,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5259321485387975468, guid: 09e44339ae9ca441f9ddd6e5975fa0fd, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -88
+      value: -78
       objectReference: {fileID: 0}
     - target: {fileID: 5259321485387975468, guid: 09e44339ae9ca441f9ddd6e5975fa0fd, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11628,10 +11623,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 6018050464839093672, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
-      propertyPath: sceneToLoad
-      value: Azra
-      objectReference: {fileID: 0}
     - target: {fileID: 1765356405900065645, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: startOpen
       value: 0
@@ -11708,9 +11699,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6018050464839093672, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
+      propertyPath: sceneToLoad
+      value: Azra
+      objectReference: {fileID: 0}
     - target: {fileID: 6747898617820119134, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_Name
       value: N_FinishDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 6747898617820119134, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8465423990242660288, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -15287,27 +15286,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5090906183284145315, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5090906183284145315, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5090906183284145315, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5090906183284145315, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -17.174202
+      value: 25.8
       objectReference: {fileID: 0}
     - target: {fileID: 5090906183284145315, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.6859999
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: 5090906183284145315, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -76.154
+      value: 94
       objectReference: {fileID: 0}
     - target: {fileID: 5090906183284145315, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -19677,7 +19676,7 @@ Transform:
   m_LocalPosition: {x: -16.1, y: 5.32, z: -101.36}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &2066803031
