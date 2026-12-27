@@ -11628,10 +11628,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 6018050464839093672, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
-      propertyPath: sceneToLoad
-      value: Azra
-      objectReference: {fileID: 0}
     - target: {fileID: 1765356405900065645, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: startOpen
       value: 0
@@ -11707,6 +11703,10 @@ PrefabInstance:
     - target: {fileID: 5090906183284145315, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6018050464839093672, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
+      propertyPath: sceneToLoad
+      value: Azra
       objectReference: {fileID: 0}
     - target: {fileID: 6747898617820119134, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_Name
@@ -15265,6 +15265,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -1.04
       objectReference: {fileID: 0}
+    - target: {fileID: 3324596894371980364, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.47
+      objectReference: {fileID: 0}
     - target: {fileID: 3939674671520881907, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
@@ -15344,6 +15348,10 @@ PrefabInstance:
     - target: {fileID: 6018050464839093672, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: sceneToLoad
       value: Azra
+      objectReference: {fileID: 0}
+    - target: {fileID: 6041118300368512702, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
+      propertyPath: m_Size.y
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6747898617820119134, guid: 02d43f16e80114a51a35d4779bbec79b, type: 3}
       propertyPath: m_Name
@@ -19677,7 +19685,7 @@ Transform:
   m_LocalPosition: {x: -16.1, y: 5.32, z: -101.36}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &2066803031
