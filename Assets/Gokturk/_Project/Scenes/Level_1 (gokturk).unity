@@ -755,6 +755,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hazard_static (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 615791249009240058, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
     m_RemovedGameObjects: []
@@ -1156,6 +1160,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hazard_static (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 615791249009240058, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
     m_RemovedGameObjects: []
@@ -1495,6 +1503,7 @@ GameObject:
   - component: {fileID: 58416574}
   - component: {fileID: 58416573}
   - component: {fileID: 58416572}
+  - component: {fileID: 58416578}
   m_Layer: 0
   m_Name: GameOverCanvas
   m_TagString: Untagged
@@ -1617,6 +1626,103 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!82 &58416578
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58416571}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 7504141131338342292, guid: 66a402ca91f6a4fbb86634382ed5b422, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: d986d19eb446241e3a2966aa9c832cd3, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &60964862
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3914,6 +4020,10 @@ PrefabInstance:
     - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
       propertyPath: m_Name
       value: Hazard_dynamic_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9931,6 +10041,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hazard_static (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 615791249009240058, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
     m_RemovedGameObjects: []
@@ -10712,6 +10826,10 @@ PrefabInstance:
     - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
       propertyPath: m_Name
       value: Hazard_static
+      objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 615791249009240058, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
@@ -12175,6 +12293,122 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &565514580 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7338361767925278302, guid: a8796fbddc4a54104bc4110466167d8b, type: 3}
+  m_PrefabInstance: {fileID: 2856348386203858913}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &565514590
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565514580}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 7504141131338342292, guid: 66a402ca91f6a4fbb86634382ed5b422, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &565514591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565514580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcea4303d98644d8faaa87e0763cad6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Puzventure.Gokturk.PlayerHitSound
+  hitSound: {fileID: 8300000, guid: 9b43f88b8f968e74a98836d9ea8d2ead, type: 3}
+  hitCooldown: 0.3
 --- !u!1 &571671964
 GameObject:
   m_ObjectHideFlags: 0
@@ -15035,7 +15269,7 @@ PrefabInstance:
       objectReference: {fileID: 1935381136}
     - target: {fileID: 4884215839142031548, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_VersionIndex
-      value: 5050
+      value: 5056
       objectReference: {fileID: 0}
     - target: {fileID: 5228073659874304957, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Mesh
@@ -15044,6 +15278,10 @@ PrefabInstance:
     - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Name
       value: Spike (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16480,6 +16718,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hazard_static (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 615791249009240058, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
     m_RemovedGameObjects: []
@@ -17338,7 +17580,7 @@ PrefabInstance:
       objectReference: {fileID: 346597760}
     - target: {fileID: 4884215839142031548, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_VersionIndex
-      value: 5050
+      value: 5056
       objectReference: {fileID: 0}
     - target: {fileID: 5228073659874304957, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Mesh
@@ -17347,6 +17589,10 @@ PrefabInstance:
     - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Name
       value: Spike (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18225,6 +18471,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeRam_1_2
       objectReference: {fileID: 0}
+    - target: {fileID: 5992821428655829356, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     - target: {fileID: 7181038193503621448, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
       propertyPath: speed
       value: 5
@@ -19062,6 +19312,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SwingingAxe_2
       objectReference: {fileID: 0}
+    - target: {fileID: 3688212377735917555, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     - target: {fileID: 6689514292661935978, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
       propertyPath: startOffset
       value: 1.6
@@ -19756,6 +20010,7 @@ GameObject:
   m_Component:
   - component: {fileID: 952719111}
   - component: {fileID: 952719110}
+  - component: {fileID: 952719112}
   m_Layer: 0
   m_Name: Waves
   m_TagString: Untagged
@@ -19790,7 +20045,7 @@ MonoBehaviour:
     count: 1
     speed: 3
   waveText: {fileID: 2079790978}
-  warnSound: {fileID: 8300000, guid: ae630161173764d9186c8efc1d193123, type: 3}
+  warnSound: {fileID: 8300000, guid: 7b500e29cafa24833886cb3f10461729, type: 3}
 --- !u!4 &952719111
 Transform:
   m_ObjectHideFlags: 0
@@ -19806,6 +20061,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &952719112
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952719109}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 7504141131338342292, guid: 66a402ca91f6a4fbb86634382ed5b422, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &953948455
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20414,6 +20766,10 @@ PrefabInstance:
     - target: {fileID: 3688212377735917555, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
       propertyPath: m_Name
       value: SwingingAxe_4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688212377735917555, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     - target: {fileID: 6689514292661935978, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
       propertyPath: speed
@@ -21380,6 +21736,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hazard_static (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 615791249009240058, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
     m_RemovedGameObjects: []
@@ -21642,6 +22002,10 @@ PrefabInstance:
     - target: {fileID: 5992821428655829356, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
       propertyPath: m_Name
       value: SpikeRam_1_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992821428655829356, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     - target: {fileID: 7181038193503621448, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
       propertyPath: speed
@@ -21920,7 +22284,7 @@ PrefabInstance:
       objectReference: {fileID: 1892026747}
     - target: {fileID: 4884215839142031548, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_VersionIndex
-      value: 5050
+      value: 5056
       objectReference: {fileID: 0}
     - target: {fileID: 5228073659874304957, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Mesh
@@ -21929,6 +22293,10 @@ PrefabInstance:
     - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Name
       value: Spike (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22709,7 +23077,7 @@ PrefabInstance:
       objectReference: {fileID: 994599787}
     - target: {fileID: 4884215839142031548, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_VersionIndex
-      value: 5050
+      value: 5056
       objectReference: {fileID: 0}
     - target: {fileID: 5228073659874304957, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Mesh
@@ -22718,6 +23086,10 @@ PrefabInstance:
     - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Name
       value: Spike (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22946,6 +23318,10 @@ PrefabInstance:
     - target: {fileID: 5992821428655829356, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
       propertyPath: m_Name
       value: SpikeRam_1_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992821428655829356, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     - target: {fileID: 7181038193503621448, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
       propertyPath: speed
@@ -23548,6 +23924,10 @@ PrefabInstance:
     - target: {fileID: 3688212377735917555, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
       propertyPath: m_Name
       value: SwingingAxe_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688212377735917555, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     - target: {fileID: 6689514292661935978, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
       propertyPath: speed
@@ -28731,7 +29111,7 @@ GameObject:
   - component: {fileID: 1329726420}
   m_Layer: 0
   m_Name: LavaVisual
-  m_TagString: Untagged
+  m_TagString: Hazard
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -29403,6 +29783,10 @@ PrefabInstance:
     - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
       propertyPath: m_Name
       value: Hazard_static (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 615791249009240058, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
@@ -31288,6 +31672,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hazard_static (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 615791249009240058, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
     m_RemovedGameObjects: []
@@ -32905,6 +33293,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hazard_static
       objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 615791249009240058, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
     m_RemovedGameObjects: []
@@ -33398,7 +33790,7 @@ PrefabInstance:
       objectReference: {fileID: 1338742345}
     - target: {fileID: 4884215839142031548, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_VersionIndex
-      value: 5050
+      value: 5056
       objectReference: {fileID: 0}
     - target: {fileID: 5228073659874304957, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Mesh
@@ -33407,6 +33799,10 @@ PrefabInstance:
     - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Name
       value: Spike (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -34272,7 +34668,7 @@ PrefabInstance:
       objectReference: {fileID: 1415964607}
     - target: {fileID: 4884215839142031548, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_VersionIndex
-      value: 5050
+      value: 5056
       objectReference: {fileID: 0}
     - target: {fileID: 5228073659874304957, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Mesh
@@ -34281,6 +34677,10 @@ PrefabInstance:
     - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Name
       value: Spike (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35781,6 +36181,10 @@ PrefabInstance:
     - target: {fileID: 5992821428655829356, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
       propertyPath: m_Name
       value: SpikeRam_2_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992821428655829356, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     - target: {fileID: 7181038193503621448, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
       propertyPath: speed
@@ -38275,6 +38679,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hazard_static (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5970805879537739729, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 615791249009240058, guid: 34e88df1ae4734281b1f70889d554fa2, type: 3}
     m_RemovedGameObjects: []
@@ -40001,7 +40409,7 @@ PrefabInstance:
       objectReference: {fileID: 1200577188}
     - target: {fileID: 4884215839142031548, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_VersionIndex
-      value: 5050
+      value: 5056
       objectReference: {fileID: 0}
     - target: {fileID: 5228073659874304957, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Mesh
@@ -40010,6 +40418,10 @@ PrefabInstance:
     - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Name
       value: Spike (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42638,6 +43050,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeRam_2_1
       objectReference: {fileID: 0}
+    - target: {fileID: 5992821428655829356, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     - target: {fileID: 7181038193503621448, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
       propertyPath: speed
       value: 5
@@ -43508,6 +43924,10 @@ PrefabInstance:
     - target: {fileID: 3688212377735917555, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
       propertyPath: m_Name
       value: SwingingAxe_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688212377735917555, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     - target: {fileID: 6689514292661935978, guid: 52f324d93706941599f98d84d5d5a4d6, type: 3}
       propertyPath: speed
@@ -46521,6 +46941,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeRam_2_2
       objectReference: {fileID: 0}
+    - target: {fileID: 5992821428655829356, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
+      objectReference: {fileID: 0}
     - target: {fileID: 7181038193503621448, guid: a8ba9aee752c64f2e9eb7bcfedb3da07, type: 3}
       propertyPath: speed
       value: 5
@@ -46793,6 +47217,10 @@ PrefabInstance:
     - target: {fileID: 5347608754837510218, guid: f79c8ceabbb9d49ca9199f639f3fb8bc, type: 3}
       propertyPath: m_Name
       value: SpinningTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347608754837510218, guid: f79c8ceabbb9d49ca9199f639f3fb8bc, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     - target: {fileID: 5569244690645464386, guid: f79c8ceabbb9d49ca9199f639f3fb8bc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -47799,6 +48227,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6689426551652188013, guid: a8796fbddc4a54104bc4110466167d8b, type: 3}
+      propertyPath: jumpSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 7ae420eb78a8c9640a09904253aaa82d, type: 3}
     - target: {fileID: 7338361767925278302, guid: a8796fbddc4a54104bc4110466167d8b, type: 3}
       propertyPath: m_Name
       value: Player
@@ -47846,7 +48278,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7338361767925278302, guid: a8796fbddc4a54104bc4110466167d8b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 565514590}
+    - targetCorrespondingSourceObject: {fileID: 7338361767925278302, guid: a8796fbddc4a54104bc4110466167d8b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 565514591}
   m_SourcePrefab: {fileID: 100100000, guid: a8796fbddc4a54104bc4110466167d8b, type: 3}
 --- !u!1001 &4220470890189640351
 PrefabInstance:
@@ -47902,6 +48340,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7693000065517616127, guid: 09e44339ae9ca441f9ddd6e5975fa0fd, type: 3}
       propertyPath: m_Name
+      value: Key
+      objectReference: {fileID: 0}
+    - target: {fileID: 7693000065517616127, guid: 09e44339ae9ca441f9ddd6e5975fa0fd, type: 3}
+      propertyPath: m_TagString
       value: Key
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -48223,7 +48665,7 @@ PrefabInstance:
       objectReference: {fileID: 1009327040}
     - target: {fileID: 4884215839142031548, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_VersionIndex
-      value: 5050
+      value: 5056
       objectReference: {fileID: 0}
     - target: {fileID: 5228073659874304957, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Mesh
@@ -48232,6 +48674,10 @@ PrefabInstance:
     - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
       propertyPath: m_Name
       value: Spike
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176950875570986068, guid: e2cb79d4f548443ba8a5927c1dde41e1, type: 3}
+      propertyPath: m_TagString
+      value: Hazard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -10,7 +10,7 @@ public class Enemy : MonoBehaviour
 [SerializeField] private float loseRange = 12f; // gives up
 private NavMeshAgent agent; // its legs
 private Transform player; // the one it chases
-private PlayerCarry carry; // null in a game without cargo
+private KeyPickup carry; // null in a game without cargo
 private bool chasing; // false = patrol, true = chase
 void Awake()
 {
@@ -20,7 +20,9 @@ void Start()
 {
 // the rest of the world: find the player
 player = GameObject.FindWithTag("Player").transform;
-carry = player.GetComponent<PlayerCarry>();
+GameObject key = GameObject.FindWithTag("Key");
+if (key != null)
+    carry = key.GetComponent<KeyPickup>();
 GoToRandomPoint();
 }
 // the wave spawner calls this right after making a copy

@@ -12,6 +12,7 @@ namespace Puzventure.Gokturk
     // which layers count as ground: set it to Ground!
     [SerializeField] private LayerMask groundLayers;
     private PlayerAnimator anim;
+    [SerializeField] private AudioClip jumpSound;
 
     [Header("Coyote Time")]
     // how long after walking off a ledge you can still jump
@@ -22,6 +23,14 @@ namespace Puzventure.Gokturk
     private InputAction jumpAction;
     private float nextJumpTime;
 
+    private AudioSource audioSource;
+
+
+
+    void Awake()
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -58,6 +67,7 @@ namespace Puzventure.Gokturk
 
         // one short kick upwards
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        TryPlayJump();
         nextJumpTime = Time.time + jumpCooldown;
 
         coyoteTimeCounter = 0f; // used up, so no second jump in mid-air
@@ -69,6 +79,12 @@ namespace Puzventure.Gokturk
         // from our middle, 1.1 m down: half our height + 0.1
         return Physics.Raycast(transform.position, Vector3.down,
                                1.1f, groundLayers);
+    }
+
+    void TryPlayJump()
+    {
+        if (Time.time < nextJumpTime) return;
+        audioSource.PlayOneShot(jumpSound);
     }
 }
 }

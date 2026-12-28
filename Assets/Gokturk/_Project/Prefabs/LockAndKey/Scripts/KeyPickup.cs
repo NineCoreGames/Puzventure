@@ -52,6 +52,11 @@ public class KeyPickup : MonoBehaviour
         StartCoroutine(Vanish());
     }
 
+    public bool IsCarrying()
+    {
+        return taken;
+    }
+
     IEnumerator Vanish()
     {
         Vector3 startScale = transform.localScale;
