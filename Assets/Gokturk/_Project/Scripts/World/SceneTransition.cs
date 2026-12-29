@@ -1,35 +1,42 @@
-using UnityEngine;
-using UnityEngine.SceneManagement; // Required for changing scenes
 
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Puzventure.Gokturk
 {
     public class SceneTransition : MonoBehaviour
-{
-    [Header("Configuration")]
-    [SerializeField] private string sceneToLoad; // Type the exact name of your next scene here
-
-    // Use OnTriggerEnter for 3D games, or OnTriggerEnter2D for 2D games
-    private void OnTriggerEnter(Collider other)
     {
-        // Check if the object entering the door is tagged as the Player
-        if (other.CompareTag("Player"))
+        [Header("Configuration")]
+        [SerializeField] private string sceneToLoad;
+
+        [Header("Door Lock")]
+        [SerializeField] private LockedDoor lockedDoor;
+
+        private void OnTriggerEnter(Collider other)
         {
+            if (!other.CompareTag("Player"))
+                return;
+
+            // Check if the door is unlocked
+            if (lockedDoor == null || !lockedDoor.IsOpen)
+            {
+                Debug.Log("The door is locked! Find the key first.");
+                return;
+            }
+
             LoadNextScene();
         }
-    }
 
-    private void LoadNextScene()
-    {
-        if (!string.IsNullOrEmpty(sceneToLoad))
+        private void LoadNextScene()
         {
-            SceneManager.LoadScene(sceneToLoad); // Loads the specified scene
-        }
-        else
-        {
-            Debug.LogWarning("Please specify a scene name in the Door script inspector!");
+            if (!string.IsNullOrEmpty(sceneToLoad))
+            {
+                SceneManager.LoadScene(sceneToLoad);
+            }
+            else
+            {
+                Debug.LogWarning("Please specify a scene name!");
+            }
         }
     }
 }
-}
-

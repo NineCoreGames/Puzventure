@@ -11,6 +11,8 @@ namespace Puzventure.Gokturk
     [SerializeField] private float jumpCooldown = 0.2f;
     // which layers count as ground: set it to Ground!
     [SerializeField] private LayerMask groundLayers;
+    private PlayerAnimator anim;
+    [SerializeField] private AudioClip jumpSound;
 
     [Header("Coyote Time")]
     // how long after walking off a ledge you can still jump
@@ -21,11 +23,25 @@ namespace Puzventure.Gokturk
     private InputAction jumpAction;
     private float nextJumpTime;
 
+    private AudioSource audioSource;
+
+
+
+    void Awake()
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         jumpAction = InputSystem.actions.FindAction("Jump");
+        anim = GetComponent<PlayerAnimator>();
     }
+
+    void Update()
+        {
+
+        }
 
     void FixedUpdate()
     {
@@ -45,11 +61,13 @@ namespace Puzventure.Gokturk
             transform.SetParent(null);
 
         // clear any up/down speed first, so every jump is the same height
+        if (anim != null) anim.Jumped();
         Vector3 v = rb.linearVelocity;
         rb.linearVelocity = new Vector3(v.x, 0f, v.z);
 
         // one short kick upwards
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        TryPlayJump();
         nextJumpTime = Time.time + jumpCooldown;
 
         coyoteTimeCounter = 0f; // used up, so no second jump in mid-air
@@ -61,6 +79,12 @@ namespace Puzventure.Gokturk
         // from our middle, 1.1 m down: half our height + 0.1
         return Physics.Raycast(transform.position, Vector3.down,
                                1.1f, groundLayers);
+    }
+
+    void TryPlayJump()
+    {
+        if (Time.time < nextJumpTime) return;
+        audioSource.PlayOneShot(jumpSound);
     }
 }
 }

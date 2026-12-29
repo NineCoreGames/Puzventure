@@ -1,25 +1,28 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Unity.Cinemachine;
 
-public class Hazard : MonoBehaviour
+namespace Puzventure.Nur
 {
-    private CinemachineImpulseSource shake;
-
-    void Start()
+    public class N_Hazard : MonoBehaviour
     {
-        shake = GetComponent<CinemachineImpulseSource>();
-    }
+        [SerializeField] private GameManager gameManager;
 
-    void OnTriggerEnter(Collider other)
-    {
-        PlayerCarry carry = other.GetComponent<PlayerCarry>();
+        // solid hazard (player bumps into it)
+        void OnCollisionEnter(Collision collision)
+        {
 
-        if (carry == null) return;
-        if (!carry.IsCarrying()) return;
+        }
 
-        carry.DropCargo();
-        Debug.Log(name + " knocked the cargo off!");
+        // trigger hazard (player passes into it)
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("Player"))
+        {
+            GameManager.Instance.GameOver();
+        }
+        }
 
-        if (shake != null) shake.GenerateImpulse();
+
     }
 }
