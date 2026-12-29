@@ -1,16 +1,16 @@
 using UnityEngine;
 
-namespace Puzventure.Rana
+namespace Rana
 {
     public class Bobber : MonoBehaviour
     {
-        [SerializeField] private float bobHeight = 0.25f; 
-        [SerializeField] private float bobSpeed = 2f; 
+        [SerializeField] private float bobHeight = 0.25f;
+        [SerializeField] private float bobSpeed = 2f;
         private Vector3 startLocalPosition;
 
         void Start()
         {
-            startLocalPosition = transform.localPosition; 
+            startLocalPosition = transform.localPosition;
         }
 
         void Update()

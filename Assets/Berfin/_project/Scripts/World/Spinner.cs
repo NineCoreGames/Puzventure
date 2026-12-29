@@ -1,14 +1,16 @@
+namespace Berfin
+{
 using UnityEngine;
 
-namespace Puzventure.Berfin
+public class Spinner : MonoBehaviour //kendi ekseni etrafında dönme olayı
 {
-    public class Spinner : MonoBehaviour
-    {
-        [SerializeField] private float rotationSpeed = 90f;
+    [SerializeField] private float rotationSpeed = 90f;
 
-        void Update()
-        {
-            transform.Rotate(0f, rotationSpeed * Time.deltaTime, 0f);
-        }
+    void Update()
+    {
+        //(0,speed,0) sadece y ekseni üzerinde dönme uygulanmış.
+        transform.Rotate(0f, rotationSpeed * Time.deltaTime, 0f);
+        //* Time.deltaTime: bilgisayar performansına bağlı olarak oyunun hızı değişmesin diye kullanılır.
     }
+}
 }

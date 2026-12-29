@@ -11,11 +11,10 @@ namespace Puzventure.Gokturk
     // Detect: something starts touching this surface
     void OnCollisionEnter(Collision hit)
     {
-        // Who? only the courier has PlayerMove
-        PlayerMove move = hit.collider.GetComponent<PlayerMove>();
+    PlayerMove move = hit.gameObject.GetComponent<PlayerMove>();
+    Debug.Log(hit.gameObject.name + " touched ice, PlayerMove found: " + (move != null) + ", grip: " + grip);
 
-        // Act: the courier loses its grip
-        if (move != null) move.SetGrip(grip);
+    if (move != null) move.SetGrip(grip);
     }
 
     // Detect: it stops touching this surface

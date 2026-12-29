@@ -1,27 +1,32 @@
 using UnityEngine;
 
-namespace Puzventure.Rana
+namespace Rana
 {
     public class Patroller : MonoBehaviour
     {
+        [SerializeField] private Transform pointA;
         [SerializeField] private Transform pointB;
-        [SerializeField] private float speed = 2.0f;  
-        private Vector3 pointA;
-        private bool goingToB = true;
+        [SerializeField] private float speed = 3f;
+
+        private Vector3 target;
 
         void Start()
         {
-            pointA = transform.position;  
+            if (pointA != null)
+            {
+                target = pointA.position;
+            }
         }
 
         void Update()
         {
-            Vector3 target = goingToB ? pointB.position : pointA;  
+            if (pointA == null || pointB == null) return;
+
             transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
 
-            if (transform.position == target)
+            if (Vector3.Distance(transform.position, target) < 0.1f)
             {
-                goingToB = !goingToB;  
+                target = (target == pointA.position) ? pointB.position : pointA.position;
             }
         }
     }
